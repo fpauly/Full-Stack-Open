@@ -1,4 +1,5 @@
 import { useState } from 'react'
+
 const EditBlogForm = ({ handleCreate }) => {
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
@@ -9,7 +10,7 @@ const EditBlogForm = ({ handleCreate }) => {
     const blogData = {
       title: title,
       author: author,
-      url: url
+      url: url,
     }
     handleCreate(blogData)
     setTitle('')
@@ -22,26 +23,45 @@ const EditBlogForm = ({ handleCreate }) => {
       <p></p>
       <form onSubmit={submitFunc}>
         <div>
-          <label>title:
-            <input type='text' required value={title} onChange={({ target }) => setTitle(target.value)}></input>
+          <label>
+            title:
+            <input
+              type="text"
+              required
+              value={title}
+              onChange={({ target }) => setTitle(target.value)}
+            >
+            </input>
           </label>
         </div>
         <div>
-          <label>author:
-            <input type='text' value={author} onChange={({ target }) => setAuthor(target.value)}></input>
+          <label>
+            author:
+            <input
+              type="text"
+              value={author}
+              onChange={({ target }) => setAuthor(target.value)}
+            >
+            </input>
           </label>
         </div>
         <div>
-          <label>url:
-            <input type='text' required value={url} onChange={({ target }) => setUrl(target.value)}></input>
+          <label>
+            url:
+            <input
+              type="text"
+              required
+              value={url}
+              onChange={({ target }) => setUrl(target.value)}
+            >
+            </input>
           </label>
         </div>
-        <div><button type="submit">create</button></div>
-
+        <div>
+          <button type="submit">create</button>
+        </div>
       </form>
-
     </div>
-
   )
 }
 

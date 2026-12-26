@@ -1,8 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 import BlogItem from '../components/BlogItem'
 
 const blogData = {
+  id: 'abc123',
   title: 'most leave are green',
   author: 'Aino',
   url: 'www.aino.com',
@@ -10,23 +12,32 @@ const blogData = {
   user: {
     username: 'fan y',
     user: 'fan',
-    id: '123456'
-  }
+    id: '123456',
+  },
 }
 const userData = {
   id: '123456',
   user: 'fan',
-  username: 'fan y'
+  username: 'fan y',
 }
 
-
-
 test('test render title and author', () => {
-
-
-  const handleLike = (blog) => { console.log(blog.title) }
-  const handleDelete = (id) => { console.log(id) }
-  render(<BlogItem blog={blogData} userData={userData} handleLike={handleLike} handleDelete={handleDelete} />)
+  const handleLike = (blog) => {
+    console.log(blog.title)
+  }
+  const handleDelete = (id) => {
+    console.log(id)
+  }
+  render(
+    <MemoryRouter>
+      <BlogItem
+        blog={blogData}
+        userData={userData}
+        handleLike={handleLike}
+        handleDelete={handleDelete}
+      />
+    </MemoryRouter>,
+  )
   const titleName = screen.getByText('most leave are green Aino')
   expect(titleName).toBeDefined()
 
@@ -38,8 +49,11 @@ test('test render title and author', () => {
 })
 
 test('test view clicked, then url and likes showed up', async () => {
-
-  render(<BlogItem blog={blogData} userData={userData} />)
+  render(
+    <MemoryRouter>
+      <BlogItem blog={blogData} userData={userData} />
+    </MemoryRouter>,
+  )
 
   const user = userEvent.setup()
   const button = screen.getByText('view')
@@ -53,9 +67,12 @@ test('test view clicked, then url and likes showed up', async () => {
 })
 
 test('test like button clicked twice', async () => {
-
   const mockLike = vi.fn()
-  render(<BlogItem blog={blogData} userData={userData} handleLike={mockLike} />)
+  render(
+    <MemoryRouter>
+      <BlogItem blog={blogData} userData={userData} handleLike={mockLike} />
+    </MemoryRouter>,
+  )
   const user = userEvent.setup()
   const button = screen.getByText('like')
   for (let i = 0; i < 2; i++) {
