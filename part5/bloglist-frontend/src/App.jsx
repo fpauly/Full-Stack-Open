@@ -6,7 +6,7 @@ import BlogView from "./components/BlogView";
 import EditBlogForm from "./components/EditBlogForm";
 import LoginForm from "./components/LoginForm";
 import Notification from "./components/Notification";
-import Togglable from "./components/Togglable";
+// import Togglable from "./components/Togglable";
 import UserInfo from "./components/UserInfo";
 import blogService from "./services/BlogService";
 import loginService from "./services/LoginService";
@@ -144,6 +144,7 @@ const App = () => {
       await blogService.createBlog(blogData);
       showMessage(`a new blog ${blogData.title} by ${blogData.author} added`);
       fetchBlogs();
+      navigate("/");
     } catch (error) {
       console.log("Error: ", error);
       showError("Something went wrong");
@@ -166,6 +167,7 @@ const App = () => {
       await blogService.deleteBlog(blogId);
       showMessage("blog deleted");
       fetchBlogs();
+      navigate("/");
     } catch (error) {
       console.log("Error: ", error);
       showError("Somthing went wrong");
@@ -219,7 +221,7 @@ const App = () => {
     <div>
       <div style={{ display: "flex", gap: 10 }}>
         <Link to="/">blogs</Link>
-
+        {user && <Link to="/create">create new</Link>}
         {!user && <Link to="/login">login</Link>}
         {user && <button onClick={handleLogout}>logout</button>}
       </div>
@@ -233,15 +235,7 @@ const App = () => {
               {/* <AppTitle appTitle={appTitle} /> */}
               <Notification messageClass={messageClass} message={message} />
 
-              {user && (
-                <div>
-                  {/* <UserInfo userData={user} handleLogout={handleLogout} /> */}
-                  {/* <p /> */}
-                  <Togglable buttonLabel="create new blog">
-                    <EditBlogForm handleCreate={handleCreate} />
-                  </Togglable>
-                </div>
-              )}
+
               <BlogList
                 blogs={blogs}
                 userData={user}
@@ -256,7 +250,7 @@ const App = () => {
           element={
             <div>
               <Notification messageClass={messageClass} message={message} />
-              <BlogView blogs={blogs} userData={user} handleLike={handleLike} />
+              <BlogView blogs={blogs} userData={user} handleLike={handleLike} handleDelete={handleDelete} />
             </div>
           }
         />
@@ -277,6 +271,15 @@ const App = () => {
                   />
                 </div>
               )}
+            </div>
+          }
+        />
+        <Route
+          path="/create"
+          element={
+            <div>
+              <Notification messageClass={messageClass} message={message} />
+              {user && <EditBlogForm handleCreate={handleCreate} />}
             </div>
           }
         />
