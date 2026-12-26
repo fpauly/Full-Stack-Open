@@ -1,35 +1,35 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, Route, Routes, useNavigate } from "react-router-dom";
-import AppTitle from "./components/AppTitle";
-import BlogList from "./components/BlogList";
-import BlogView from "./components/BlogView";
-import EditBlogForm from "./components/EditBlogForm";
-import LoginForm from "./components/LoginForm";
-import Notification from "./components/Notification";
+import { useEffect, useRef, useState } from 'react'
+import { Link, Route, Routes, useNavigate } from 'react-router-dom'
+import AppTitle from './components/AppTitle'
+import BlogList from './components/BlogList'
+import BlogView from './components/BlogView'
+import EditBlogForm from './components/EditBlogForm'
+import LoginForm from './components/LoginForm'
+import Notification from './components/Notification'
 // import Togglable from "./components/Togglable";
-import UserInfo from "./components/UserInfo";
-import blogService from "./services/BlogService";
-import loginService from "./services/LoginService";
+import UserInfo from './components/UserInfo'
+import blogService from './services/BlogService'
+import loginService from './services/LoginService'
 
 const App = () => {
-  const [blogs, setBlogs] = useState([]);
-  const [message, setMessage] = useState(null);
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [user, setUser] = useState(null);
+  const [blogs, setBlogs] = useState([])
+  const [message, setMessage] = useState(null)
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [user, setUser] = useState(null)
 
   // const [title, setTitle] = useState('')
   // const [author, setAuthor] = useState('')
   // const [url, setUrl] = useState('')
 
-  const timeoutRef = useRef(null);
+  const timeoutRef = useRef(null)
 
   const messageClasses = {
-    normalClass: "message",
-    errorClass: "error",
-  };
+    normalClass: 'message',
+    errorClass: 'error',
+  }
 
-  const [messageClass, setMessageClass] = useState(messageClasses.normalClass);
+  const [messageClass, setMessageClass] = useState(messageClasses.normalClass)
 
   // const appTitleEnum = {
   //   tLoginPLZ: 'Log in to application',
@@ -39,44 +39,44 @@ const App = () => {
   // const appTitle = user ? appTitleEnum.tBlogs : appTitleEnum.tLoginPLZ
 
   const showMessage = (strMessage) => {
-    setMessage(strMessage);
-    setMessageClass(messageClasses.normalClass);
+    setMessage(strMessage)
+    setMessageClass(messageClasses.normalClass)
     if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
+      clearTimeout(timeoutRef.current)
     }
     timeoutRef.current = setTimeout(() => {
-      setMessage(null);
-    }, 3000);
-  };
+      setMessage(null)
+    }, 3000)
+  }
   const showError = (strMessage) => {
-    setMessage(strMessage);
-    setMessageClass(messageClasses.errorClass);
+    setMessage(strMessage)
+    setMessageClass(messageClasses.errorClass)
     if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
+      clearTimeout(timeoutRef.current)
     }
     timeoutRef.current = setTimeout(() => {
-      setMessage(null);
-    }, 3000);
-  };
+      setMessage(null)
+    }, 3000)
+  }
 
   const fetchBlogs = async () => {
-    const blogList = await blogService.getAll();
-    setBlogs(blogList);
-  };
+    const blogList = await blogService.getAll()
+    setBlogs(blogList)
+  }
   useEffect(() => {
-    fetchBlogs();
-  }, []);
+    fetchBlogs()
+  }, [])
 
-  //处理 token 出问题 或者后台user 找不到的情况，在axiosConfig 里注册了这个event事件，如果从后台拿到401 的status 会抛出事件
+  // 处理 token 出问题 或者后台user 找不到的情况，在axiosConfig 里注册了这个event事件，如果从后台拿到401 的status 会抛出事件
   useEffect(() => {
-    const handleSessionExpired = () => setUser(null);
-    window.addEventListener("sessionExpired", handleSessionExpired);
+    const handleSessionExpired = () => setUser(null)
+    window.addEventListener('sessionExpired', handleSessionExpired)
 
-    //返回一个清理的函数，useeffect 的第一个参数可以接收一个返回的函数，如果这个函数不为空，会在组件销毁的时候调用
+    // 返回一个清理的函数，useeffect 的第一个参数可以接收一个返回的函数，如果这个函数不为空，会在组件销毁的时候调用
     return () => {
-      window.removeEventListener("sessionExpired", handleSessionExpired);
-    };
-  }, []);
+      window.removeEventListener('sessionExpired', handleSessionExpired)
+    }
+  }, [])
 
   //   不可以把useEffect 的回调函数本身写成 async 因为 useEffect 的第一个参数，要么不返回任何东西，要么返回一个"清理函数"
   //   而 async 函数的返回值，永远是一个 Promise（哪怕你函数体里什么都没 return，
@@ -85,94 +85,94 @@ const App = () => {
   // Warning: useEffect must not return anything besides a function, which is used for clean-up
   useEffect(() => {
     const checkUser = async () => {
-      const loggedUserJSON = window.localStorage.getItem("loggedBlogUser");
+      const loggedUserJSON = window.localStorage.getItem('loggedBlogUser')
       if (loggedUserJSON) {
-        const userData = JSON.parse(loggedUserJSON);
+        const userData = JSON.parse(loggedUserJSON)
 
-        blogService.setToken(userData.token);
+        blogService.setToken(userData.token)
 
         try {
           // 这里调用一个取的方法，如果token过期之类的，会触发axiosconfig里的401错误处理 就可以每次刷新的时候如果登录状态变了就跳转登录
-          await blogService.getAll();
-          setUser(userData);
+          await blogService.getAll()
+          setUser(userData)
         } catch (error) {
-          console.log(error);
+          console.log(error)
         }
       }
-    };
+    }
 
-    checkUser();
-  }, []);
+    checkUser()
+  }, [])
 
-  const navigate = useNavigate();
+  const navigate = useNavigate()
   const handleLogin = async (event) => {
-    event.preventDefault();
+    event.preventDefault()
 
     try {
-      const userData = await loginService.login({ username, password });
-      window.localStorage.setItem("loggedBlogUser", JSON.stringify(userData));
-      blogService.setToken(userData.token);
-      console.log(userData);
+      const userData = await loginService.login({ username, password })
+      window.localStorage.setItem('loggedBlogUser', JSON.stringify(userData))
+      blogService.setToken(userData.token)
+      console.log(userData)
       // console.log(userData.token)
-      setUser(userData);
-      setUsername("");
-      setPassword("");
-      fetchBlogs();
-      navigate("/");
+      setUser(userData)
+      setUsername('')
+      setPassword('')
+      fetchBlogs()
+      navigate('/')
     } catch (error) {
-      console.log("Error: ", error);
-      showError("Wrong name or password");
+      console.log('Error: ', error)
+      showError('Wrong name or password')
     }
     // console.log('loing in with', username, password)
-  };
+  }
 
   const handleLogout = (event) => {
-    event.preventDefault();
+    event.preventDefault()
     // console.log('log out')
-    window.localStorage.removeItem("loggedBlogUser");
-    blogService.setToken(null);
-    setUser(null);
-    setUsername("");
-    setPassword("");
-    setBlogs([]);
-    fetchBlogs();
-    navigate("/");
-  };
+    window.localStorage.removeItem('loggedBlogUser')
+    blogService.setToken(null)
+    setUser(null)
+    setUsername('')
+    setPassword('')
+    setBlogs([])
+    fetchBlogs()
+    navigate('/')
+  }
 
   const handleCreate = async (blogData) => {
     try {
-      await blogService.createBlog(blogData);
-      showMessage(`a new blog ${blogData.title} by ${blogData.author} added`);
-      fetchBlogs();
-      navigate("/");
+      await blogService.createBlog(blogData)
+      showMessage(`a new blog ${blogData.title} by ${blogData.author} added`)
+      fetchBlogs()
+      navigate('/')
     } catch (error) {
-      console.log("Error: ", error);
-      showError("Something went wrong");
+      console.log('Error: ', error)
+      showError('Something went wrong')
     }
-  };
+  }
 
   const handleLike = async (blogData) => {
     try {
-      await blogService.updateBlog(blogData);
-      showMessage("One more like!");
-      fetchBlogs();
+      await blogService.updateBlog(blogData)
+      showMessage('One more like!')
+      fetchBlogs()
     } catch (error) {
-      console.log("Error: ", error);
-      showError("Something went wrong");
+      console.log('Error: ', error)
+      showError('Something went wrong')
     }
-  };
+  }
 
   const handleDelete = async (blogId) => {
     try {
-      await blogService.deleteBlog(blogId);
-      showMessage("blog deleted");
-      fetchBlogs();
-      navigate("/");
+      await blogService.deleteBlog(blogId)
+      showMessage('blog deleted')
+      fetchBlogs()
+      navigate('/')
     } catch (error) {
-      console.log("Error: ", error);
-      showError("Somthing went wrong");
+      console.log('Error: ', error)
+      showError('Somthing went wrong')
     }
-  };
+  }
 
   // const loginForm = () => {
   //   return (
@@ -219,7 +219,7 @@ const App = () => {
 
   return (
     <div>
-      <div style={{ display: "flex", gap: 10 }}>
+      <div style={{ display: 'flex', gap: 10 }}>
         <Link to="/">blogs</Link>
         {user && <Link to="/create">create new</Link>}
         {!user && <Link to="/login">login</Link>}
@@ -229,12 +229,11 @@ const App = () => {
       <Routes>
         <Route
           path="/"
-          element={
+          element={(
             <div>
               <h1>Blogs</h1>
               {/* <AppTitle appTitle={appTitle} /> */}
               <Notification messageClass={messageClass} message={message} />
-
 
               <BlogList
                 blogs={blogs}
@@ -243,20 +242,20 @@ const App = () => {
                 handleDelete={handleDelete}
               />
             </div>
-          }
+          )}
         />
         <Route
           path="/blogs/:id"
-          element={
+          element={(
             <div>
               <Notification messageClass={messageClass} message={message} />
               <BlogView blogs={blogs} userData={user} handleLike={handleLike} handleDelete={handleDelete} />
             </div>
-          }
+          )}
         />
         <Route
           path="/login"
-          element={
+          element={(
             <div>
               {!user && (
                 <div>
@@ -272,20 +271,20 @@ const App = () => {
                 </div>
               )}
             </div>
-          }
+          )}
         />
         <Route
           path="/create"
-          element={
+          element={(
             <div>
               <Notification messageClass={messageClass} message={message} />
               {user && <EditBlogForm handleCreate={handleCreate} />}
             </div>
-          }
+          )}
         />
       </Routes>
     </div>
-  );
-};
+  )
+}
 
-export default App;
+export default App

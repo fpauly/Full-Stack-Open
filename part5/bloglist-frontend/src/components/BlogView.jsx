@@ -1,23 +1,23 @@
-import { useParams } from "react-router-dom";
+import { useParams } from 'react-router-dom'
 
 const BlogView = ({ blogs, userData, handleLike, handleDelete }) => {
-  const { id } = useParams();
-  const blog = blogs.find((b) => b.id === id);
+  const { id } = useParams()
+  const blog = blogs.find(b => b.id === id)
 
   // no blog no render
   if (!blog) {
-    return null;
+    return null
   }
 
   const addOneLike = () => {
-    handleLike({ ...blog, likes: blog.likes + 1 });
-  };
+    handleLike({ ...blog, likes: blog.likes + 1 })
+  }
 
   const deleteBlog = () => {
     if (window.confirm(`Remove blog ${blog.title} by ${blog.author}`)) {
-      handleDelete(blog.id);
+      handleDelete(blog.id)
     }
-  };
+  }
 
   return (
     <div>
@@ -38,7 +38,7 @@ const BlogView = ({ blogs, userData, handleLike, handleDelete }) => {
         </button>
       )}
     </div>
-  );
-};
+  )
+}
 
-export default BlogView;
+export default BlogView
