@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, Route, Routes, useNavigate } from "react-router-dom";
 import AppTitle from "./components/AppTitle";
 import BlogList from "./components/BlogList";
+import BlogView from "./components/BlogView";
 import EditBlogForm from "./components/EditBlogForm";
 import LoginForm from "./components/LoginForm";
 import Notification from "./components/Notification";
@@ -246,6 +247,15 @@ const App = () => {
 								handleLike={handleLike}
 								handleDelete={handleDelete}
 							/>
+						</div>
+					}
+				/>
+				<Route
+					path="/blogs/:id"
+					element={
+						<div>
+							<Notification messageClass={messageClass} message={message} />
+							<BlogView blogs={blogs} userData={user} handleLike={handleLike} />
 						</div>
 					}
 				/>
