@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Button, Stack, TextField } from '@mui/material'
 
 const EditBlogForm = ({ handleCreate }) => {
   const [title, setTitle] = useState('')
@@ -20,46 +21,30 @@ const EditBlogForm = ({ handleCreate }) => {
   return (
     <div>
       <h2>create new</h2>
-      <p></p>
       <form onSubmit={submitFunc}>
-        <div>
-          <label>
-            title:
-            <input
-              type="text"
-              required
-              value={title}
-              onChange={({ target }) => setTitle(target.value)}
-            >
-            </input>
-          </label>
-        </div>
-        <div>
-          <label>
-            author:
-            <input
-              type="text"
-              value={author}
-              onChange={({ target }) => setAuthor(target.value)}
-            >
-            </input>
-          </label>
-        </div>
-        <div>
-          <label>
-            url:
-            <input
-              type="text"
-              required
-              value={url}
-              onChange={({ target }) => setUrl(target.value)}
-            >
-            </input>
-          </label>
-        </div>
-        <div>
-          <button type="submit">create</button>
-        </div>
+        <Stack spacing={2} sx={{ maxWidth: 400, mt: 2, alignItems: 'flex-start' }}>
+          <TextField
+            label="title"
+            required
+            fullWidth
+            value={title}
+            onChange={({ target }) => setTitle(target.value)}
+          />
+          <TextField
+            label="author"
+            fullWidth
+            value={author}
+            onChange={({ target }) => setAuthor(target.value)}
+          />
+          <TextField
+            label="url"
+            required
+            fullWidth
+            value={url}
+            onChange={({ target }) => setUrl(target.value)}
+          />
+          <Button type="submit" variant="contained">create</Button>
+        </Stack>
       </form>
     </div>
   )

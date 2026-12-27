@@ -286,7 +286,7 @@ const App = () => {
           )}
         />
       </Routes>
-    </div>
+    </Container>
   )
 }
 
