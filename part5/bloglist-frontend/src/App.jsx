@@ -219,7 +219,7 @@ const App = () => {
   // }
 
   return (
-    <div>
+    <Container>
       <AppBar position="static">
         <Toolbar>
           <Button color="inherit" component={Link} to="/">blogs</Button>
