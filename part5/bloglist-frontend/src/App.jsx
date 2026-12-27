@@ -10,6 +10,7 @@ import Notification from './components/Notification'
 import UserInfo from './components/UserInfo'
 import blogService from './services/BlogService'
 import loginService from './services/LoginService'
+import { AppBar, Button, Container, Toolbar } from '@mui/material'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -219,12 +220,14 @@ const App = () => {
 
   return (
     <div>
-      <div style={{ display: 'flex', gap: 10 }}>
-        <Link to="/">blogs</Link>
-        {user && <Link to="/create">create new</Link>}
-        {!user && <Link to="/login">login</Link>}
-        {user && <button onClick={handleLogout}>logout</button>}
-      </div>
+      <AppBar position="static">
+        <Toolbar>
+          <Button color="inherit" component={Link} to="/">blogs</Button>
+          {user && <Button color="inherit" component={Link} to="/create">create new</Button>}
+          {!user && <Button color="inherit" component={Link} to="/login">login</Button>}
+          {user && <Button color="inherit" onClick={handleLogout}>logout</Button>}
+        </Toolbar>
+      </AppBar>
 
       <Routes>
         <Route
