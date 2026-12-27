@@ -1,3 +1,5 @@
+import { Button, Stack, TextField } from '@mui/material'
+
 const LoginForm = ({
   handleLogin,
   username,
@@ -6,33 +8,26 @@ const LoginForm = ({
   setPassword,
 }) => {
   return (
-    <div>
-      <form onSubmit={handleLogin}>
-        <div>
-          <label htmlFor="username">username</label>
-          <input
-            type="text"
-            id="username"
-            required
-            value={username}
-            onChange={({ target }) => setUsername(target.value)}
-          />
-        </div>
-
-        <div>
-          <label>
-            password
-            <input
-              type="password"
-              value={password}
-              required
-              onChange={({ target }) => setPassword(target.value)}
-            />
-          </label>
-        </div>
-        <button type="submit">login</button>
-      </form>
-    </div>
+    <form onSubmit={handleLogin}>
+      <Stack spacing={2} sx={{ maxWidth: 400, mt: 2, alignItems: 'flex-start' }}>
+        <TextField
+          label="username"
+          required
+          fullWidth
+          value={username}
+          onChange={({ target }) => setUsername(target.value)}
+        />
+        <TextField
+          label="password"
+          type="password"
+          required
+          fullWidth
+          value={password}
+          onChange={({ target }) => setPassword(target.value)}
+        />
+        <Button type="submit" variant="contained">login</Button>
+      </Stack>
+    </form>
   )
 }
 

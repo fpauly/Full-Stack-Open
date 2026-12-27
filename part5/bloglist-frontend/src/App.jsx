@@ -10,6 +10,7 @@ import Notification from './components/Notification'
 import UserInfo from './components/UserInfo'
 import blogService from './services/BlogService'
 import loginService from './services/LoginService'
+import { Container } from '@mui/material'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -218,7 +219,7 @@ const App = () => {
   // }
 
   return (
-    <div>
+    <Container>
       <div style={{ display: 'flex', gap: 10 }}>
         <Link to="/">blogs</Link>
         {user && <Link to="/create">create new</Link>}
@@ -283,7 +284,7 @@ const App = () => {
           )}
         />
       </Routes>
-    </div>
+    </Container>
   )
 }
 
