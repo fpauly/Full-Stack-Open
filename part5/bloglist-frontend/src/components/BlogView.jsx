@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import { Button, Card, CardActions, CardContent, Link, Typography } from '@mui/material'
 
 const BlogView = ({ blogs, userData, handleLike, handleDelete }) => {
   const { id } = useParams()
@@ -20,24 +21,28 @@ const BlogView = ({ blogs, userData, handleLike, handleDelete }) => {
   }
 
   return (
-    <div>
-      <h2>
-        {blog.title} {blog.author}
-      </h2>
-      <div>
-        <a href={blog.url}>{blog.url}</a>
-      </div>
-      <div>
-        likes {blog.likes}
-        {userData && <button onClick={addOneLike}>like</button>}
-      </div>
-      <div>added by {blog.user.name}</div>
-      {userData && blog.user.id === userData.id && (
-        <button type="button" onClick={deleteBlog}>
-          remove
-        </button>
+    <Card variant="outlined" sx={{ mt: 2 }}>
+      <CardContent>
+        <Typography variant="h5" component="h2" gutterBottom>
+          {blog.title} {blog.author}
+        </Typography>
+        <Link href={blog.url}>{blog.url}</Link>
+        <Typography sx={{ mt: 2 }}>likes {blog.likes}</Typography>
+        <Typography variant="body2" color="textSecondary">
+          added by {blog.user.name}
+        </Typography>
+      </CardContent>
+      {userData && (
+        <CardActions>
+          <Button variant="contained" size="small" onClick={addOneLike}>like</Button>
+          {blog.user.id === userData.id && (
+            <Button variant="outlined" color="error" size="small" onClick={deleteBlog}>
+              remove
+            </Button>
+          )}
+        </CardActions>
       )}
-    </div>
+    </Card>
   )
 }
 
